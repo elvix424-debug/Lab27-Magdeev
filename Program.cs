@@ -60,6 +60,15 @@ try
     Console.WriteLine($"Количество участников: {restored.Count}");
     PrintResults(restored);
     Console.WriteLine($"Журнал сохранён: {Path.GetFullPath(path)}");
+    Console.Write("Минимальный результат (0-100): ");
+    int limit = int.Parse(Console.ReadLine() ?? "0");
+
+    Dictionary<string, int> selected = SelectResults(restored, limit);
+    string selectedPath = Path.Combine(dataDirectory, "selected-results.json");
+    SaveResults(selectedPath, selected);
+
+    Console.WriteLine($"Отобрано участников: {selected.Count}");
+    PrintResults(selected);
 }
 catch (JsonException)
 {
@@ -140,4 +149,22 @@ void PrintResults(Dictionary<string, int> results)
     {
         Console.WriteLine($"{entry.Key}: {entry.Value}");
     }
+}
+
+
+
+//### Вариант 1. Отбор по результату
+Dictionary<string, int> SelectResults(Dictionary<string, int> results, int limit)
+{
+    Dictionary<string, int> selected = new Dictionary<string, int>();
+
+    foreach (KeyValuePair<string, int> entry in results)
+    {
+        if (entry.Value >= limit)
+        {
+            selected[entry.Key] = entry.Value;
+        }
+    }
+
+    return selected;
 }
