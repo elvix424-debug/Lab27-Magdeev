@@ -21,11 +21,9 @@ try
         Console.WriteLine("Файл журнала отсутствует. Создан новый журнал в памяти");
     }
 
-    
     Console.WriteLine($"Загружено участников: {results.Count}");
     PrintResults(results);
 
-    
     Console.Write("Имя для добавления или обновления: ");
     string name = (Console.ReadLine() ?? "").Trim().ToLowerInvariant();
     int score = ReadScore();
@@ -33,7 +31,6 @@ try
     results[name] = score;
     Console.WriteLine(exists ? "Результат обновлён" : "Участник добавлен");
 
-    
     Console.Write("Имя для удаления: ");
     string nameToRemove = (Console.ReadLine() ?? "").Trim().ToLowerInvariant();
     if (results.Remove(nameToRemove))
@@ -45,7 +42,6 @@ try
         Console.WriteLine("Участник не найден");
     }
 
-    
     Console.Write("Имя для поиска: ");
     string nameToFind = (Console.ReadLine() ?? "").Trim().ToLowerInvariant();
     if (results.TryGetValue(nameToFind, out int foundScore))
@@ -57,7 +53,6 @@ try
         Console.WriteLine("Участник не найден");
     }
 
-    
     SaveResults(path, results);
     Dictionary<string, int> restored = LoadResults(path);
 
